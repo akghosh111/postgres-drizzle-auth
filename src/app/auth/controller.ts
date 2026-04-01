@@ -4,6 +4,7 @@ import { db } from "../../db";
 import { usersTable } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { createHmac, randomBytes } from "node:crypto";
+import { createUserToken } from "./utils/token";
 
 
 
@@ -60,9 +61,9 @@ class AuthenticationController {
         }
 
         // Todo: Create Token
+        const token = createUserToken({ id: userSelect.id})
 
-
-        return res.json({ message: 'Signin success', data : { token: 1 } })
+        return res.json({ message: 'Signin success', data : { token: token } })
 
 
     }
